@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="Segoe UI, Inter, system-ui, sans-serif">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1d1f1e"/><stop offset="1" stop-color="#090a0a"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".05"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".6"/></filter>
+<linearGradient id="img" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+</defs>
+<rect width="1480" height="1000" fill="url(#bg)"/>
+<rect width="1480" height="1000" fill="url(#dots)"/>
+<g transform="translate(70 64) scale(.5625)"><rect width="128" height="128" rx="30" fill="#141414" stroke="#fff" stroke-opacity=".2" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="42" width="48" height="56" rx="8"/><rect x="54" y="32" width="20" height="14" rx="5" fill="#141414"/><path d="M52 68H76M52 82H68"/></g></g>
+<text x="166" y="98" font-size="34" font-weight="700" fill="#f2f2f2">paste</text>
+<text x="166" y="130" font-size="20" fill="#8a8f8c">clipboard history for Windows</text>
+<g filter="url(#sh)"><rect x="300" y="200" width="880" height="620" rx="22" fill="#151716" stroke="#fff" stroke-opacity=".1"/></g>
+<rect x="332" y="232" width="816" height="66" rx="14" fill="#1f2221" stroke="#fff" stroke-opacity=".08"/>
+<g fill="none" stroke="#9aa19d" stroke-width="3.5" stroke-linecap="round"><circle cx="370" cy="264" r="12"/><path d="M379 273L388 282"/></g>
+<text x="406" y="275" font-size="27" fill="#f4f4f4">#work</text>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<rect x="880" y="248" width="80" height="34" rx="17" fill="#fff" fill-opacity=".08"/><text x="920" y="271" fill="#cfd4d1">All</text>
+<rect x="970" y="248" width="80" height="34" rx="17" fill="none" stroke="#fff" stroke-opacity=".12"/><text x="1010" y="271" fill="#8a8f8c">Text</text>
+<rect x="1060" y="248" width="70" height="34" rx="17" fill="none" stroke="#fff" stroke-opacity=".12"/><text x="1095" y="271" fill="#8a8f8c">★</text>
+</g>
+<rect x="332" y="320" width="816" height="96" rx="14" fill="#60a5fa" fill-opacity=".1" stroke="#60a5fa" stroke-opacity=".45"/>
+<text x="360" y="358" font-size="23" fill="#fff" font-family="Consolas, monospace">git commit -m "Ship 0.2.0"</text>
+<text x="360" y="394" font-size="18" fill="#8a8f8c">Windows Terminal · 2 min ago</text>
+<rect x="1010" y="372" width="112" height="30" rx="15" fill="#60a5fa" fill-opacity=".18"/><text x="1066" y="393" font-size="16" font-weight="700" fill="#93c5fd" text-anchor="middle">#work</text>
+<text x="1120" y="358" font-size="24" fill="#facc15" text-anchor="end">★</text>
+<rect x="332" y="432" width="816" height="96" rx="14" fill="#fff" fill-opacity=".03"/>
+<rect x="356" y="448" width="96" height="64" rx="10" fill="url(#img)"/><circle cx="380" cy="468" r="8" fill="#fff" fill-opacity=".8"/>
+<text x="476" y="474" font-size="22" fill="#e4e7e5">screenshot 1920 × 1080</text>
+<text x="476" y="506" font-size="18" fill="#8a8f8c">Snipping Tool · 9 min ago</text>
+<rect x="332" y="544" width="816" height="96" rx="14" fill="#fff" fill-opacity=".03"/>
+<text x="360" y="584" font-size="22" fill="#e4e7e5">"Meeting moved to Thursday 14:00, room B2"</text>
+<text x="360" y="618" font-size="18" fill="#8a8f8c">Outlook · rich text · 21 min ago</text>
+<rect x="1010" y="596" width="112" height="30" rx="15" fill="#60a5fa" fill-opacity=".18"/><text x="1066" y="617" font-size="16" font-weight="700" fill="#93c5fd" text-anchor="middle">#work</text>
+<rect x="332" y="656" width="816" height="96" rx="14" fill="#fff" fill-opacity=".03" stroke="#f59e0b" stroke-opacity=".35" stroke-dasharray="8 6"/>
+<g fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"><rect x="362" y="690" width="26" height="22" rx="4"/><path d="M367 690v-7a8 8 0 0 1 16 0v7"/></g>
+<text x="410" y="704" font-size="26" fill="#e4e7e5" letter-spacing="4">••••••••••••</text>
+<text x="410" y="734" font-size="18" fill="#c9a25a">private · memory only · forgotten in 14 min</text>
+<g font-size="24" font-weight="700" fill="#e9e9e9" text-anchor="middle">
+<rect x="70" y="876" width="92" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="116" y="914">Ctrl</text>
+<text x="186" y="914" fill="#6b716e">+</text>
+<rect x="210" y="876" width="104" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="262" y="914">Shift</text>
+<text x="338" y="914" fill="#6b716e">+</text>
+<rect x="362" y="876" width="58" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="391" y="914">V</text>
+</g>
+<text x="1410" y="914" font-size="20" fill="#6b716e" text-anchor="end">encrypted on disk with DPAPI</text>
+</svg>

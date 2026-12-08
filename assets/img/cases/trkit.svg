@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="Segoe UI, Inter, system-ui, sans-serif">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1d1f1e"/><stop offset="1" stop-color="#090a0a"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".05"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="160%" height="140%"><feDropShadow dx="0" dy="20" stdDeviation="26" flood-color="#000" flood-opacity=".6"/></filter>
+</defs>
+<rect width="1480" height="1000" fill="url(#bg)"/>
+<rect width="1480" height="1000" fill="url(#dots)"/>
+<g transform="translate(70 64) scale(.5625)"><rect width="128" height="128" rx="30" fill="#141414" stroke="#fff" stroke-opacity=".2" stroke-width="2"/><text x="64" y="88" font-size="64" font-weight="800" fill="#fff" text-anchor="middle" font-family="Segoe UI, sans-serif">İı</text></g>
+<text x="166" y="98" font-size="34" font-weight="700" fill="#f2f2f2">trkit</text>
+<text x="166" y="130" font-size="20" fill="#8a8f8c">Turkish text hygiene for programmers</text>
+<g filter="url(#sh)"><rect x="110" y="190" width="1260" height="620" rx="20" fill="#0f1110" stroke="#fff" stroke-opacity=".1"/></g>
+<rect x="110" y="190" width="1260" height="50" rx="20" fill="#171918"/><rect x="110" y="220" width="1260" height="20" fill="#171918"/>
+<circle cx="140" cy="215" r="7" fill="#3a3d3c"/><circle cx="164" cy="215" r="7" fill="#3a3d3c"/><circle cx="188" cy="215" r="7" fill="#3a3d3c"/><text x="740" y="221" font-size="17" fill="#6b716e" text-anchor="middle">python</text>
+<g font-family="Consolas, Cascadia Mono, monospace" font-size="26">
+<text x="150" y="300" fill="#7dd3a0">&gt;&gt;&gt; <tspan fill="#d7e6de">import trkit</tspan></text>
+<text x="150" y="354" fill="#7dd3a0">&gt;&gt;&gt; <tspan fill="#d7e6de">trkit.upper("istanbul ılık")</tspan></text>
+<text x="150" y="408" fill="#e6c07b" xml:space="preserve">'İSTANBUL ILIK'</text>
+<text x="150" y="462" fill="#7dd3a0">&gt;&gt;&gt; <tspan fill="#d7e6de">"istanbul".upper()   # stdlib</tspan></text>
+<text x="150" y="516" fill="#ef8a7a" xml:space="preserve">'ISTANBUL'   ✗</text>
+<text x="150" y="570" fill="#7dd3a0">&gt;&gt;&gt; <tspan fill="#d7e6de">trkit.slug("Çağrı Şükrü Öğüt")</tspan></text>
+<text x="150" y="624" fill="#e6c07b" xml:space="preserve">'cagri-sukru-ogut'</text>
+<text x="150" y="678" fill="#7dd3a0">&gt;&gt;&gt; <tspan fill="#d7e6de">trkit.deasciify("Cagri cok guzel")</tspan></text>
+<text x="150" y="732" fill="#e6c07b" xml:space="preserve">'Çağrı çok güzel'</text>
+</g>
+<g font-size="20" font-weight="600" fill="#cfd4d1" text-anchor="middle">
+<rect x="70" y="880" width="116" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="128" y="912">Python</text>
+<rect x="200" y="880" width="68" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="234" y="912">Go</text>
+<rect x="282" y="880" width="92" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="328" y="912">Rust</text>
+<rect x="388" y="880" width="128" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="452" y="912">JS / TS</text>
+<rect x="530" y="880" width="80" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="570" y="912">PHP</text>
+<rect x="624" y="880" width="92" height="50" rx="25" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="670" y="912">Java</text>
+</g>
+<text x="1410" y="914" font-size="20" fill="#6b716e" text-anchor="end">one spec, same test vectors, zero dependencies</text>
+</svg>
