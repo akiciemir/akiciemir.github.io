@@ -6,7 +6,8 @@ C=[['ZEST',['LAUNCHER','WINDOWS','2026'],'// zest','— a minimal app launcher f
 ['PASTE',['CLIPBOARD','WINDOWS','2026'],'// paste','— clipboard history you can search, tag and keep encrypted.','assets/img/cases/paste.svg','paste'],
 ['DROP',['FILE SHELF','WINDOWS','2026'],'// drop','— park files on the edge of the screen, drag them out later.','assets/img/cases/drop.svg','drop'],
 ['TILE',['WINDOW MANAGER','WINDOWS','2026'],'// tile','— tiling window manager: auto tiling or manual zones, all from the keyboard.','assets/img/cases/tile.svg','tile'],
-['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit']];
+['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit'],
+['KEYFLOW',['SHORTCUTS','WINDOWS','2026'],'// keyflow','— global shortcuts for apps, files, folders and links, with conflict detection.','assets/img/cases/keyflow.svg','keyflow']];
 const $=i=>document.getElementById(i),root=document.documentElement,body=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
 sleep=t=>new Promise(r=>setTimeout(r,RM?0:t)),mobile=()=>innerWidth<=820;
 const frame=$('frame'),stage=$('stage'),plate=$('plate'),cut=$('cut'),cplate=$('cplate'),screen=$('screen'),flash=$('flash'),wm=$('wm'),script=$('script'),badge=$('badge'),ticket=$('ticket'),desc=$('desc'),prev=$('prev'),next=$('next');

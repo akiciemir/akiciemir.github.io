@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="Segoe UI, Inter, system-ui, sans-serif">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1d1f1e"/><stop offset="1" stop-color="#090a0a"/></radialGradient>
+<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff" fill-opacity=".05"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="160%" height="140%"><feDropShadow dx="0" dy="20" stdDeviation="26" flood-color="#000" flood-opacity=".6"/></filter>
+</defs>
+<rect width="1480" height="1000" fill="url(#bg)"/>
+<rect width="1480" height="1000" fill="url(#dots)"/>
+<g transform="translate(70 64) scale(.5625)"><rect width="128" height="128" rx="30" fill="#141414" stroke="#fff" stroke-opacity=".2" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="38" width="52" height="52" rx="12"/><path d="M54 64H74M66 56L74 64L66 72"/></g></g>
+<text x="166" y="98" font-size="34" font-weight="700" fill="#f2f2f2">keyflow</text>
+<text x="166" y="130" font-size="20" fill="#8a8f8c">global shortcuts for apps, files and links</text>
+<g filter="url(#sh)"><rect x="110" y="190" width="1260" height="640" rx="20" fill="#0f1110" stroke="#fff" stroke-opacity=".08"/></g>
+<rect x="140" y="220" width="420" height="48" rx="10" fill="#151716" stroke="#fff" stroke-opacity=".1"/><text x="162" y="251" font-size="18" fill="#6b716e">Search shortcuts</text>
+<rect x="1230" y="220" width="110" height="48" rx="10" fill="#7dd3a0"/><text x="1285" y="251" font-size="18" font-weight="700" fill="#0f1110" text-anchor="middle">+ Add</text>
+<g font-size="17">
+<text x="140" y="318" font-weight="700" fill="#6b716e" letter-spacing="2">APPS</text>
+<rect x="140" y="334" width="1200" height="60" rx="12" fill="#151716" stroke="#7dd3a0" stroke-width="3"/><text x="166" y="371" font-size="19" fill="#e9e9e9">Terminal</text><text x="430" y="371" fill="#cfd4d1">Ctrl+Alt+Enter</text><text x="700" y="371" fill="#8a8f8c">wt.exe</text><text x="1314" y="371" fill="#7dd3a0" text-anchor="end">active</text>
+<rect x="140" y="406" width="1200" height="60" rx="12" fill="#151716" stroke="#fff" stroke-opacity=".08"/><text x="166" y="443" font-size="19" fill="#e9e9e9">Notes</text><text x="430" y="443" fill="#cfd4d1">Win+Shift+N</text><text x="700" y="443" fill="#8a8f8c">notepad.exe</text><text x="1314" y="443" fill="#7dd3a0" text-anchor="end">active</text>
+<text x="140" y="510" font-weight="700" fill="#6b716e" letter-spacing="2">FOLDERS</text>
+<rect x="140" y="526" width="1200" height="60" rx="12" fill="#151716" stroke="#fff" stroke-opacity=".08"/><text x="166" y="563" font-size="19" fill="#e9e9e9">Downloads</text><text x="430" y="563" fill="#cfd4d1">Win+Shift+D</text><text x="700" y="563" fill="#8a8f8c">%USERPROFILE%\Downloads</text><text x="1314" y="563" fill="#7dd3a0" text-anchor="end">active</text>
+<rect x="140" y="598" width="1200" height="60" rx="12" fill="#151716" stroke="#fff" stroke-opacity=".08"/><text x="166" y="635" font-size="19" fill="#e9e9e9">Projects</text><text x="430" y="635" fill="#cfd4d1">Win+Shift+D</text><text x="700" y="635" fill="#8a8f8c">C:\github</text><text x="1314" y="635" fill="#f59e0b" text-anchor="end">same keys as Downloads</text>
+<text x="140" y="702" font-weight="700" fill="#6b716e" letter-spacing="2">LINKS</text>
+<rect x="140" y="718" width="1200" height="60" rx="12" fill="#151716" stroke="#fff" stroke-opacity=".08"/><text x="166" y="755" font-size="19" fill="#e9e9e9">GitHub</text><text x="430" y="755" fill="#cfd4d1">Ctrl+Alt+G</text><text x="700" y="755" fill="#8a8f8c">https://github.com</text><text x="1314" y="755" fill="#7dd3a0" text-anchor="end">active</text>
+</g>
+<g font-size="24" font-weight="700" fill="#e9e9e9" text-anchor="middle">
+<rect x="70" y="876" width="85" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="112" y="914">Ctrl</text>
+<text x="179" y="914" fill="#6b716e">+</text>
+<rect x="203" y="876" width="78" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="242" y="914">Alt</text>
+<text x="305" y="914" fill="#6b716e">+</text>
+<rect x="329" y="876" width="112" height="58" rx="12" fill="#1c1e1d" stroke="#fff" stroke-opacity=".18"/><text x="385" y="914">Enter</text>
+</g>
+<text x="1410" y="914" font-size="20" fill="#6b716e" text-anchor="end">opens Terminal, conflicts flagged</text>
+</svg>
