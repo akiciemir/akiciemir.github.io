@@ -9,7 +9,10 @@ C=[['ZEST',['LAUNCHER','WINDOWS','2026'],'// zest','— a minimal app launcher f
 ['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit'],
 ['KEYFLOW',['SHORTCUTS','WINDOWS','2026'],'// keyflow','— global shortcuts for apps, files, folders and links, with conflict detection.','assets/img/cases/keyflow.svg','keyflow'],
 ['SWEEP',['DISK CLEANUP','WINDOWS','2026'],'// sweep','— see what fills your disk, find large and duplicate files, clean up through the Recycle Bin.','assets/img/cases/sweep.svg','sweep'],
-['CMDR',['TERMINAL','POWERSHELL + CMD','2026'],'// cmdr','— define terminal shortcuts once and use them in PowerShell and CMD, with %1 and %* arguments.','assets/img/cases/cmdr.svg','cmdr']];
+['CMDR',['TERMINAL','POWERSHELL + CMD','2026'],'// cmdr','— define terminal shortcuts once and use them in PowerShell and CMD, with %1 and %* arguments.','assets/img/cases/cmdr.svg','cmdr'],
+['MUTE',['VOLUME MIXER','WINDOWS','2026'],'// mute','— per-app volume from the tray: levels, one-click mute, profiles with shortcuts and per-app rules.','assets/img/cases/mute.svg','mute'],
+['FONTLY',['FONT MANAGER','WINDOWS','2026'],'// fontly','— find fonts online, install them in one click and make them the default in your editors and terminal.','assets/img/cases/fontly.svg','fontly'],
+['GLANCE',['FILE PREVIEW','WINDOWS','2026'],'// glance','— press Space in File Explorer to preview images, text, code, PDFs, audio and video.','assets/img/cases/glance.svg','glance']];
 const $=i=>document.getElementById(i),root=document.documentElement,body=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
 sleep=t=>new Promise(r=>setTimeout(r,RM?0:t)),mobile=()=>innerWidth<=820;
 const frame=$('frame'),stage=$('stage'),plate=$('plate'),cut=$('cut'),cplate=$('cplate'),screen=$('screen'),flash=$('flash'),wm=$('wm'),script=$('script'),badge=$('badge'),ticket=$('ticket'),desc=$('desc'),prev=$('prev'),next=$('next');
