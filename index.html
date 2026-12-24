@@ -3,55 +3,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Emir Akıcı</title>
 <meta name="description" content="Student. Software projects.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
+<script src="assets/js/theme.js"></script>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/main.css">
-<script src="assets/js/app.js"></script></head>
+<link rel="stylesheet" href="assets/css/house.css">
+<script type="module" src="assets/js/app.js"></script></head>
 <body>
-<div class="stage" id="stage">
-<div class="frame d-fade" id="frame">
-<img class="plate" id="plate" alt="">
-<svg class="wm pre" id="wm" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-label="AKICI"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f1f5f3" stop-opacity=".9"/><stop offset="1" stop-color="#d7e6de" stop-opacity=".28"/></linearGradient></defs><text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#g)">AKICI</text></svg>
-<img class="cut" id="cut" alt="">
-<div class="badge pre" id="badge"><img alt=""><div class="card"><h1>STUDENT<br>CARD</h1><span class="yr">2026</span><div class="role">SOFTWARE // STUDENT</div><div class="ph"></div><div class="row"><span>NAME</span><b>EMIR AKICI</b></div><div class="row"><span>FOCUS</span><b>SOFTWARE</b></div><div class="row"><span>GITHUB</span><b>AKICIEMIR</b></div></div><div class="hit"></div></div>
-<div class="script pre" id="script">software</div>
-<div class="desk-hit" id="deskhit" title="about"></div>
-
-<img class="cplate" id="cplate" alt="">
-<div class="screen" id="screen"><div class="flash" id="flash"></div></div>
-<div class="screen-hit" id="shit"></div>
+<nav id="menu"></nav>
+<main id="house">
+<div class="plain">
+<h1>Emir Akıcı</h1>
+<p><a href="https://github.com/akiciemir">GitHub</a> <a href="mailto:ahmedemirakc@gmail.com">Contact</a></p>
 </div>
-<div class="ui" id="ui">
-<button class="tag t1 pre" id="about">about</button>
-<button class="tag t2 pre" id="port">projects</button>
-<a class="tag t3 pre" href="mailto:ahmedemirakc@gmail.com">contact</a>
-<a class="tag t4 pre" href="https://github.com/akiciemir" target="_blank" rel="noopener">github</a>
-<button class="logo" id="logo">Go Back</button>
-<div class="hint pre" id="hint"><i></i>scroll into the work</div>
-<div class="ticket" id="ticket"><s></s><s></s><s></s><s></s><h2></h2><div class="rows"></div></div>
-<div class="desc" id="desc"><div class="k"></div><p></p><div class="num"></div><a class="repo" target="_blank" rel="noopener"></a></div>
-<button class="nav-case prev dim" id="prev"><span class="c"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span>previous <br>case</span></button>
-<button class="nav-case next" id="next"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>next <br>case</span></button>
+</main>
+<div class="stage" id="laptop" role="dialog" aria-modal="true" aria-label="projects" tabindex="-1" hidden>
+<div class="frame">
+<img class="cplate" alt="">
+<div class="screen"><div class="flash"></div></div>
 </div>
+<div class="ticket"><s></s><s></s><s></s><s></s><h2 aria-live="polite"></h2><div class="rows"></div></div>
+<div class="desc"><div class="k"></div><p></p><div class="num"></div><a class="repo" target="_blank" rel="noopener"></a></div>
+<button type="button" class="go-back">Go Back</button>
+<button type="button" class="nav-case prev"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span>previous <br>case</span></button>
+<button type="button" class="nav-case next"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>next <br>case</span></button>
 </div>
-<div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-label="About" hidden>
-<div class="scrim" id="scrim"></div>
-<div class="f-back" id="fback"></div>
-<div class="book" id="book">
+<div class="dossier" id="notebook" role="dialog" aria-modal="true" aria-label="about me" tabindex="-1" hidden>
+<div class="scrim"></div>
+<div class="book">
 <div class="leaf">
 <div class="face"><span class="vol">vol. 01 &middot; 2026</span><h3 class="cover">Emir Akıcı</h3><p class="sub">a short biography</p><p class="turn">turn the page &rarr;</p></div>
 <div class="face back"><h3>Hello.</h3><p>I'm Emir, a student. Most of my free time goes into writing software.</p><p>It usually starts with something I want on my own computer. Then I keep at it until it feels finished.</p><p>Everything I make ends up on GitHub as <b>akiciemir</b>.</p></div>
 </div>
 <div class="leaf">
-<div class="face"><h3>What I make</h3><p>Mostly small apps for Windows: a launcher, a color picker, a clipboard history and a few more.</p><p>I use them every day myself, which is the best way I know to find what's wrong with them.</p><p>You'll find them on the desk.</p></div>
+<div class="face"><h3>What I make</h3><p>Mostly small apps for Windows: a launcher, a color picker, a clipboard history and a few more.</p><p>I use them every day myself, which is the best way I know to find what's wrong with them.</p><p>You'll find them in the study.</p></div>
 <div class="face back"><h3>How I work</h3><p>I like tools that do one job well and then get out of the way.</p><p>Rust is where I feel at home these days, with some Python, C#, PHP and web on the side.</p><p>I learn by building. Every project teaches me something I didn't know when I started it.</p></div>
 </div>
 <div class="leaf">
-<div class="face"><h3>Lately</h3><p>I'm working on <b>tirkes</b> and <b>glance</b>, and there are more ideas waiting their turn.</p><p>If you want to say hi, use the contact button, or open an issue on GitHub.</p></div>
+<div class="face"><h3>Lately</h3><p>I'm working on <b>cove</b>, a file explorer, and there are more ideas waiting their turn.</p><p>If you want to say hi, pick up the phone in the living room, or open an issue on GitHub.</p></div>
 <div class="face back end"><p class="sign">&mdash; Emir</p><p class="fin">fin.</p></div>
 </div>
 </div>
-<div class="f-front" id="ffront"><div class="sleeve"></div><div class="flap" id="flap"><i></i></div></div>
-<div class="pager" id="pager"><button class="tag" id="pprev">prev</button><span id="pnum"></span><button class="tag" id="pnext">next</button><button class="tag" id="pclose">close</button></div>
+<div class="pager"><button type="button" class="tag prev-page">prev</button><span class="count" aria-live="polite"></span><button type="button" class="tag next-page">next</button><button type="button" class="tag close">close</button></div>
 </div>
+<dialog id="panel" aria-labelledby="panel-title">
+<div><h2 id="panel-title"></h2><ul></ul><button type="button">close</button></div>
+</dialog>
+<p id="live" aria-live="polite"></p>
 </body></html>
