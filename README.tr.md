@@ -33,7 +33,6 @@
   <ol>
     <li><a href="#about-the-project">Proje Hakkında</a><ul><li><a href="#built-with">Kullanılan Teknolojiler</a></li></ul></li>
     <li><a href="#getting-started">Başlarken</a><ul><li><a href="#installation">Kurulum</a></li></ul></li>
-    <li><a href="#usage">Kullanım</a></li>
     <li><a href="#roadmap">Yol Haritası</a></li>
     <li><a href="#contributing">Katkı</a></li>
     <li><a href="#license">Lisans</a></li>
@@ -46,17 +45,14 @@
 
 ## Proje Hakkında
 
-Kişisel sitem, [akici.is-a.dev](https://akici.is-a.dev) adresinde yayında. İçeriden gezilen küçük bir ev: projelerim çalışma odasındaki laptopta, benimle ilgili kısa bir defter salonda, gerisi de çatı katı, kütüphane, mutfak, atölye ve balkonda.
+Kişisel sitem, [akici.is-a.dev](https://akici.is-a.dev) adresinde yayında. Üstünde projelerimin durduğu bir masa ve benimle ilgili kısa bir defter.
 
 ### Özellikler
 
 - Tek bir statik sayfa: düz HTML, CSS ve JavaScript, derleme adımı yok.
-- Satır içi SVG ile çizilmiş odalar. Kapılarla, menüyle, ok tuşlarıyla, tekerlekle ya da kaydırarak gezilir.
-- Gündüz ve gece: sistem temasına uyar, pencere ya da menüdeki düğme değiştirir.
-- Odaya ve günün saatine göre değişen, imlece doğru eğilen ve tıklamaya tepki veren bir memoji.
-- Okuduğum kitapların durduğu 3B bir raf ve YouTube oynatıcısını yalnızca basılınca yükleyen bir plak çalar.
+- Sizi selamlayan, her bağlantı için ayrı poz veren, imlece doğru eğilen ve tıklamaya tepki veren bir memoji.
 - Her proje için ekran görüntüsü yerine çizilmiş bir ekran.
-- Telefonda ve masaüstünde, klavyeyle ve azaltılmış hareketle çalışır.
+- Telefonda ve masaüstünde çalışır.
 
 <p align="right">(<a href="#readme-top">başa dön</a>)</p>
 
@@ -78,34 +74,13 @@ Kişisel sitem, [akici.is-a.dev](https://akici.is-a.dev) adresinde yayında. İ�
 
 ### Kurulum
 
-Sayfa JavaScript modülleri kullanır, bu yüzden dosyayı doğrudan açmak yerine klasörü bir sunucuyla yayınlayın:
+`index.html` dosyasını tarayıcıda açın ya da klasörü bir sunucuyla yayınlayın:
 
 ```sh
 python -m http.server
 ```
 
-Testleri Node ile çalıştırın:
-
-```sh
-node --test tests/*.mjs
-```
-
 GitHub Pages `main` dalını yayınlar. `CNAME` siteyi `akici.is-a.dev` adresine bağlar.
-
-<p align="right">(<a href="#readme-top">başa dön</a>)</p>
-
-<a id="usage"></a>
-
-## Kullanım
-
-Bütün içerik `assets/js/content.js` dosyasındadır. Listesi (`entries`, `books` ya da `tracks`) boş olan eşya çizilmez, eşyası kalmayan oda eve dahil edilmez.
-
-Oda eklemek için:
-
-1. Odayı `assets/js/content.js` içindeki `ROOMS` listesine ekleyin. Listedeki sıra, odaların soldan sağa sırasıdır.
-2. `assets/js/rooms/<id>.js` içinde çizin: yatay ve dikey konumu olan parçaların listesi. `id` değeri bir eşyayla aynı olan parça tıklanabilir olur; `yields` bir parçanın kapıya yer açmasını sağlar. Dosya adıyla yüklenir.
-3. `poses` ve `taps` içinde adı geçen memoji pozlarını 320×320 WebP olarak `assets/img/memoji/` içine koyun.
-4. Odanın renklerini `assets/css/house.css` içinde `.room[data-room=<id>]` altında, gündüz ve gece için ayrı ayrı verin.
 
 <p align="right">(<a href="#readme-top">başa dön</a>)</p>
 
@@ -113,12 +88,8 @@ Oda eklemek için:
 
 ## Yol Haritası
 
-- [x] Çizilmiş ekranlı projeler
+- [x] Çizilmiş ekranlı proje masası
 - [x] About defteri
-- [x] Yedi odalı ev
-- [x] Kitap rafı
-- [ ] Plak çalar için şarkılar
-- [ ] Yazı rafı
 
 Önerilen özelliklerin (ve bilinen sorunların) tam listesi için [açık issue'lara](https://github.com/akiciemir/akiciemir.github.io/issues) bakın.
 

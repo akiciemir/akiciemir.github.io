@@ -33,7 +33,6 @@
   <ol>
     <li><a href="#about-the-project">About The Project</a><ul><li><a href="#built-with">Built With</a></li></ul></li>
     <li><a href="#getting-started">Getting Started</a><ul><li><a href="#installation">Installation</a></li></ul></li>
-    <li><a href="#usage">Usage</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
@@ -46,17 +45,14 @@
 
 ## About The Project
 
-My personal website, live at [akici.is-a.dev](https://akici.is-a.dev). A small house you walk through from the inside: my projects are on the laptop in the study, a short notebook about me is in the living room, and the attic, library, kitchen, workshop and balcony hold the rest.
+My personal website, live at [akici.is-a.dev](https://akici.is-a.dev). A desk with my projects on it and a short notebook about me.
 
 ### Features
 
 - One static page: plain HTML, CSS and JavaScript, no build step.
-- Rooms drawn as inline SVG. Walk with the doors, the menu, the arrow keys, the wheel or a swipe.
-- Day and night: follows the system theme, the window or the menu button switches it.
-- A memoji that changes with the room and the time of day, leans towards the pointer and reacts to clicks.
-- A 3D shelf with the books I read, and a record player that uses YouTube's player and loads it only after a press.
+- A memoji that greets you, strikes a pose for each link, leans towards the pointer and reacts to clicks.
 - A drawn screen for each project instead of a screenshot.
-- Works on phones and desktops, with a keyboard and with reduced motion.
+- Works on phones and desktops.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -78,34 +74,13 @@ My personal website, live at [akici.is-a.dev](https://akici.is-a.dev). A small h
 
 ### Installation
 
-The page uses JavaScript modules, so serve the folder instead of opening the file:
+Open `index.html` in a browser, or serve the folder:
 
 ```sh
 python -m http.server
 ```
 
-Run the tests with Node:
-
-```sh
-node --test tests/*.mjs
-```
-
 GitHub Pages publishes the `main` branch. `CNAME` points the site to `akici.is-a.dev`.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-<a id="usage"></a>
-
-## Usage
-
-All content is in `assets/js/content.js`. An item with an empty list (`entries`, `books` or `tracks`) is not drawn, and a room with no items left is not part of the house.
-
-To add a room:
-
-1. Add it to `ROOMS` in `assets/js/content.js`. The order in the list is the order of the rooms from left to right.
-2. Draw it in `assets/js/rooms/<id>.js`: a list of pieces with a landscape and a portrait position. A piece whose `id` matches an item becomes clickable; `yields` lets a piece make room for a door. The file is loaded by its name.
-3. Put the memoji poses named in `poses` and `taps` into `assets/img/memoji/` as 320×320 WebP files.
-4. Give the room its colors in `assets/css/house.css` under `.room[data-room=<id>]`, once for day and once for night.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -113,12 +88,8 @@ To add a room:
 
 ## Roadmap
 
-- [x] Projects with drawn screens
+- [x] Project desk with drawn screens
 - [x] About notebook
-- [x] House with seven rooms
-- [x] Book shelf
-- [ ] Songs for the record player
-- [ ] Writing shelf
 
 See the [open issues](https://github.com/akiciemir/akiciemir.github.io/issues) for a full list of proposed features (and known issues).
 
