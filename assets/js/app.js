@@ -20,7 +20,7 @@ let mode='hero',idx=0,busy=0,lk=0;
 function an(el,kf,o={}){el.getAnimations().forEach(a=>a.cancel());return el.animate(kf,{fill:'both',easing:'cubic-bezier(.2,.8,.2,1)',...o,duration:RM?0:o.duration,delay:RM?0:(o.delay||0)})}
 /* assets */
 const ld=new Promise(r=>{plate.onload=plate.onerror=r});
-plate.src=A.plate;cplate.src=A.cplate;badge.querySelector('img').src=A.badge;
+plate.src=$('front').src=A.plate;cplate.src=A.cplate;badge.querySelector('img').src=A.badge;
 document.querySelector('.ph').style.backgroundImage='url("'+A.me+'smirk.webp")';
 const shots=C.map(c=>{const im=document.createElement('img');im.alt=c[0]+' screenshot';im.decoding='async';im.onerror=()=>{im.style.visibility='hidden'};screen.insertBefore(im,flash);return im}),
 shoot=i=>{const im=shots[i%C.length];if(!im.src)im.src=C[i%C.length][4]};
@@ -36,16 +36,17 @@ const me=$('me'),LINKS={t1:'present',t2:'laptop',t3:'call',t4:'heart'},TAPS=['sm
 function face(n){if(want==n)return;want=n;const im=new Image();im.src=A.me+n+'.webp';im.decode().then(()=>{if(want==n){me.src=im.src;hop()}},()=>{if(want==n)want=''})}
 function hop(){if(!RM&&root.dataset.in)me.animate([{transform:'none'},{transform:'scale(1.03,.97)',offset:.3},{transform:'scale(.985,1.02)',offset:.65},{transform:'none'}],{duration:420,easing:'ease-out'})}
 function lean(){leanF=0;const r=cut.getBoundingClientRect(),dx=(nearE.clientX-r.x-r.width/2)/(r.width/2+150),dy=(nearE.clientY-r.y-r.height/2)/(r.height/2+150),on=mode=='hero'&&Math.abs(dx)<1&&Math.abs(dy)<1;
-me.style.translate=on?dx*22+'px':'';me.style.rotate=on?dx*4+'deg':''}
+me.style.translate=on?dx*12+'px':'';me.style.rotate=on?dx*4+'deg':''}
 if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{nearE=e;leanF=leanF||requestAnimationFrame(lean)});
 for(const[k,n]of Object.entries(LINKS)){const t=document.querySelector('.'+k),off=()=>face('greet');t.addEventListener('pointerenter',()=>face(n));t.addEventListener('pointerleave',off);t.addEventListener('focus',()=>face(n));t.addEventListener('blur',off)}
 cut.onclick=()=>{face(TAPS[taps++%TAPS.length]);clearTimeout(tapT);tapT=setTimeout(()=>face('greet'),1800)};
-function fitMe(p){const vb=Math.min(mobile()?810:830,(innerHeight-p.y)/p.s),w=mobile()?630:Math.min(700,vb*.88);cut.style.width=cut.style.height=w+'px';cut.style.left=(mobile()?805:735)-w/2+'px';cut.style.top=vb-w+2+'px'}
+/* the poses are 320 px files: never drawn past their real pixels by more than a hair; the desk hides the lower edge */
+function fitMe(p){const w=Math.min(300,Math.max(240,320/devicePixelRatio)/p.s);cut.style.width=cut.style.height=w+'px';cut.style.left=720-w/2+'px';cut.style.top=582-w+'px'}
 /* camera */
 function pose(m){const w=innerWidth,h=innerHeight;let s,x,y;
 if(!mobile()){const cv=Math.max(w/1440,h/810),u=Math.min(w/1440,h/900);
 if(m=='hero'){s=cv;x=(w-1440*s)/2;y=0}else{const top=66*u,fit=(h-top-28*u)/683;if(fit>=cv){s=cv;y=Math.min(0,Math.max(h-810*s,top-79*s))}else{s=fit;y=top-79*fit}x=(w-1440*s)/2}}
-else if(m=='hero'){s=Math.min(w/650,.62*h/810);x=w/2-805*s;y=h-790*s}
+else if(m=='hero'){s=Math.min(w/760,.62*h/810);x=w/2-720*s;y=h-790*s}
 else{const nh=.022*h+42+22,ub=62+ticket.offsetHeight+18+Math.max(60,desc.offsetHeight)+14;s=Math.min((w-28)/905,Math.max(.2,(h-nh-ub)/667));x=w/2-720*s;y=h-nh-762*s}
 return{s,x,y}}
 function fitHero(p){if(mobile())return;const{s,x,y}=p,vl=Math.max(0,-x/s),vr=Math.min(1440,(innerWidth-x)/s),pad=18/s;
@@ -74,7 +75,7 @@ fin(cut,an(cut,[{opacity:0,transform:'translateY(45%)'},{opacity:1,transform:'no
 fin(w,an(w,[{opacity:0,transform:'translateY(60px)',clipPath:'inset(100% 0 0 0)'},{opacity:1,transform:'none',clipPath:'inset(0)'}],{duration:1100,delay:260}));
 fin(s,an(s,[{opacity:0,clipPath:'inset(0 100% 0 0)'},{opacity:1,clipPath:'inset(0)'}],{duration:900,delay:1050,easing:'cubic-bezier(.5,0,.3,1)'}));
 fin(b,an(b,[{opacity:0,transform:'translateY(-120%) rotate(8deg)'},{opacity:1,offset:.2},{opacity:1,transform:'translateY(0) rotate(-3deg)',offset:.6},{opacity:1,transform:'rotate(1.6deg)',offset:.8},{opacity:1,transform:'rotate(0)'}],{duration:1500,delay:700}),sway);
-fin($('hint'),an($('hint'),[{opacity:0},{opacity:.85}],{duration:600,delay:1800}))}
+fin($('hint'),an($('hint'),[{opacity:0},{opacity:1}],{duration:600,delay:1800}))}
 Promise.race([Promise.all([document.fonts.ready,ld]),new Promise(r=>setTimeout(r,2500))]).then(()=>requestAnimationFrame(enter));setTimeout(enter,4000);
 face('greet');setTimeout(()=>{shoot(0);[...new Set([...TAPS,...Object.values(LINKS)])].forEach(n=>{new Image().src=A.me+n+'.webp'})},2500);
 /* hero -> laptop */
@@ -82,7 +83,7 @@ async function toCase(){if(busy||mode!='hero')return;busy=1;body.classList.add('
 const[w,s,b]=hero(),o={duration:380,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'};
 an(w,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-40px)'}],o);an(s,[{opacity:1},{opacity:0}],o);an(b,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-110%) rotate(-6deg)'}],o);
 shoot(0);await sleep(330);mode='case';fillCase(0);glide(1.6);
-place('case');an(cut,[{opacity:1},{opacity:0}],{duration:300});an(cplate,[{opacity:0},{opacity:1}],{duration:500});await sleep(500);plate.style.visibility='hidden';
+place('case');an(cut,[{opacity:1},{opacity:0}],{duration:300});an(cplate,[{opacity:0},{opacity:1}],{duration:500});await sleep(500);plate.style.visibility=$('front').style.visibility='hidden';
 arrive()}
 async function arrive(){body.classList.add('is-case');idx=0;
 screen.getAnimations().forEach(a=>a.cancel());screen.style.opacity=1;shots.forEach(v=>v.getAnimations().forEach(a=>a.cancel()));
@@ -98,7 +99,7 @@ caseIn(n,0);await sleep(520);busy=0;shoot(n+1)}
 /* back to hero */
 async function toHero(){if(busy||mode!='case')return;busy=1;mode='hero';
 caseOut();an(screen,[{opacity:1},{opacity:0}],{duration:300});
-body.classList.remove('is-case');glide(.9);place('hero');plate.style.visibility='';
+body.classList.remove('is-case');glide(.9);place('hero');plate.style.visibility=$('front').style.visibility='';
 an(cut,[{opacity:0},{opacity:1}],{duration:700,delay:150});
 const tone=getComputedStyle(plate).filter.replace('none',''),clear=a=>a.onfinish=()=>a.cancel();
 clear(an(cplate,[{opacity:1,filter:tone+' blur(0)'},{opacity:0,filter:tone+' blur(12px)'}],{duration:800,easing:'cubic-bezier(.65,0,.35,1)'}));
@@ -110,7 +111,7 @@ an(b,[{opacity:0,transform:'translateY(-110%) rotate(6deg)'},{opacity:1,transfor
 await sleep(750);busy=0;frame.classList.remove('glide')}
 /* about: folder off the desk, notebook out of the sleeve */
 const dos=$('dossier'),scrim=$('scrim'),fback=$('fback'),ffront=$('ffront'),flap=$('flap'),book=$('book'),pager=$('pager'),leaves=[...book.querySelectorAll('.leaf')],N=leaves.length;
-const DESK={x:307.5,y:598,w:291},T=(x,y,r,s)=>`translate(${x}px,${y}px) perspective(1400px) rotateX(${r}deg) scale(${s})`;
+const DESK={x:825,y:598,w:291},T=(x,y,r,s)=>`translate(${x}px,${y}px) perspective(1400px) rotateX(${r}deg) scale(${s})`;
 let page=0,bookT='';
 const fs=()=>Math.min(1,(innerHeight-60)/600,(innerWidth-30)/440),solo=()=>innerWidth<600,views=()=>solo()?2*N:N+1,bs=()=>Math.min(1.2,(innerHeight-130)/520,(innerWidth-24)/(solo()?380:760));
 const bookPos=k=>T(solo()?(k%2?380*bs():0):(k?190*bs():0),solo()?-22:-28,0,bs()),faces=[...book.querySelectorAll('.face')];
