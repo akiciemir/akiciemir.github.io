@@ -46,14 +46,15 @@
 
 ## About The Project
 
-My personal website, live at [akici.is-a.dev](https://akici.is-a.dev). A small house you walk through from the inside: my projects are on the laptop in the study, and a short notebook about me is in the living room.
+My personal website, live at [akici.is-a.dev](https://akici.is-a.dev). A small house you walk through from the inside: my projects are on the laptop in the study, a short notebook about me is in the living room, and the attic, library, kitchen, workshop and balcony hold the rest.
 
 ### Features
 
 - One static page: plain HTML, CSS and JavaScript, no build step.
 - Rooms drawn as inline SVG. Walk with the doors, the menu, the arrow keys, the wheel or a swipe.
 - Day and night: follows the system theme, the window or the menu button switches it.
-- A memoji that changes with the room and the time of day, and reacts to clicks.
+- A memoji that changes with the room and the time of day, leans towards the pointer and reacts to clicks.
+- A 3D shelf with the books I read, and a record player that uses YouTube's player and loads it only after a press.
 - A drawn screen for each project instead of a screenshot.
 - Works on phones and desktops, with a keyboard and with reduced motion.
 
@@ -97,15 +98,14 @@ GitHub Pages publishes the `main` branch. `CNAME` points the site to `akici.is-a
 
 ## Usage
 
-All content is in `assets/js/content.js`. An item with an empty `entries` list is not drawn, and a room with no items left is not part of the house.
+All content is in `assets/js/content.js`. An item with an empty list (`entries`, `books` or `tracks`) is not drawn, and a room with no items left is not part of the house.
 
 To add a room:
 
 1. Add it to `ROOMS` in `assets/js/content.js`. The order in the list is the order of the rooms from left to right.
-2. Draw it in `assets/js/rooms/<id>.js`: a list of pieces with a landscape and a portrait position. A piece whose `id` matches an item becomes clickable.
-3. Import the drawing in `assets/js/app.js` and add it to `art`.
-4. Put the memoji poses named in `poses` and `taps` into `assets/img/memoji/` as 320×320 WebP files.
-5. Give the room its colors in `assets/css/house.css` under `[data-room=<id>]`, once for day and once for night.
+2. Draw it in `assets/js/rooms/<id>.js`: a list of pieces with a landscape and a portrait position. A piece whose `id` matches an item becomes clickable; `yields` lets a piece make room for a door. The file is loaded by its name.
+3. Put the memoji poses named in `poses` and `taps` into `assets/img/memoji/` as 320×320 WebP files.
+4. Give the room its colors in `assets/css/house.css` under `.room[data-room=<id>]`, once for day and once for night.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -115,8 +115,10 @@ To add a room:
 
 - [x] Projects with drawn screens
 - [x] About notebook
-- [x] House with a study and a living room
-- [ ] Kitchen, records and writing shelf
+- [x] House with seven rooms
+- [x] Book shelf
+- [ ] Songs for the record player
+- [ ] Writing shelf
 
 See the [open issues](https://github.com/akiciemir/akiciemir.github.io/issues) for a full list of proposed features (and known issues).
 

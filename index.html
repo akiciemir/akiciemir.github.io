@@ -5,6 +5,22 @@
 <meta name="description" content="Student. Software projects.">
 <meta name="color-scheme" content="light dark">
 <script src="assets/js/theme.js"></script>
+<link rel="modulepreload" href="assets/js/app.js">
+<link rel="modulepreload" href="assets/js/content.js">
+<link rel="modulepreload" href="assets/js/house.js">
+<link rel="modulepreload" href="assets/js/scene.js">
+<link rel="modulepreload" href="assets/js/memoji.js">
+<link rel="modulepreload" href="assets/js/laptop.js">
+<link rel="modulepreload" href="assets/js/notebook.js">
+<link rel="modulepreload" href="assets/js/panel.js">
+<link rel="modulepreload" href="assets/js/motion.js">
+<link rel="modulepreload" href="assets/js/shelf.js">
+<link rel="modulepreload" href="assets/js/player.js">
+<link rel="modulepreload" href="assets/js/rooms/clay.js">
+<link rel="modulepreload" href="assets/js/rooms/living.js">
+<link rel="modulepreload" href="assets/js/rooms/study.js">
+<link rel="preload" href="assets/woff2/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/woff2/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/house.css">
@@ -12,10 +28,10 @@
 <body>
 <nav id="menu"></nav>
 <main id="house">
-<div class="plain">
+<noscript><div class="plain">
 <h1>Emir Akıcı</h1>
 <p><a href="https://github.com/akiciemir">GitHub</a> <a href="mailto:ahmedemirakc@gmail.com">Contact</a></p>
-</div>
+</div></noscript>
 </main>
 <div class="stage" id="laptop" role="dialog" aria-modal="true" aria-label="projects" tabindex="-1" hidden>
 <div class="frame">
@@ -46,6 +62,17 @@
 </div>
 <div class="pager"><button type="button" class="tag prev-page">prev</button><span class="count" aria-live="polite"></span><button type="button" class="tag next-page">next</button><button type="button" class="tag close">close</button></div>
 </div>
+<div class="dossier" id="shelf" role="dialog" aria-modal="true" aria-label="books I read" tabindex="-1" hidden>
+<div class="scrim"></div>
+<div class="row" aria-hidden="true"></div>
+<div class="about-book" aria-live="polite"><h2></h2><p class="by"></p></div>
+<div class="pager"><button type="button" class="tag prev-page">prev</button><span class="count"></span><button type="button" class="tag next-page">next</button><button type="button" class="tag close">close</button></div>
+</div>
+<section id="player" aria-label="record player" hidden>
+<div class="video"></div>
+<p class="song" aria-live="polite"></p>
+<div class="keys"><button type="button" class="skip before">previous</button><button type="button" class="skip after">next</button><button type="button" class="off">stop</button></div>
+</section>
 <dialog id="panel" aria-labelledby="panel-title">
 <div><h2 id="panel-title"></h2><ul></ul><button type="button">close</button></div>
 </dialog>

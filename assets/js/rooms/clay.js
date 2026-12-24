@@ -17,6 +17,7 @@ const SIZES = { s: 2.5, m: 7, l: 16 };
 const radial = (id, color, stops) => `<radialGradient id="${id}">${stops
   .map(([at, alpha]) => `<stop offset="${at}" style="stop-color:${color};stop-opacity:${alpha}"/>`).join('')}</radialGradient>`;
 
+// Ids used by more than one room live here: a hidden room cannot lend its own.
 export const defs = `<svg class="clay-defs" width="0" height="0" aria-hidden="true"><style>
 .clay-shade{flood-color:var(--shade)}
 .clay-light{flood-color:var(--light)}
@@ -29,6 +30,8 @@ ${Object.entries(SIZES).map(([s, blur]) => volume(`clay-${s}`, blur, 1) + volume
 <filter id="blur-l" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
 ${radial('contact', 'var(--shadow)', [[0, 0.62], [0.55, 0.34], [1, 0]])}
 ${radial('pool', 'var(--glow)', [[0, 0.75], [0.1, 0.48], [0.17, 0.3], [0.4, 0.14], [0.7, 0.05], [1, 0]])}
+<clipPath id="window-pane"><rect x="26" y="26" width="172" height="250" rx="20"/></clipPath>
+<linearGradient id="window-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky-low)"/></linearGradient>
 </defs></svg>`;
 
 export const svg = (w, h, body) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
@@ -78,10 +81,6 @@ const folds = [12, 27, 42].map(x => path(`M${x} 4c4 90-4 190 0 296c-7 0-9-296 0-
 const curtain = `<g class="curtain">${clay('m', path(cloth, 'var(--curtain)'))}${folds}</g>`;
 
 export const windowArt = svg(224, 330, `
-<defs>
-<clipPath id="window-pane"><rect x="26" y="26" width="172" height="250" rx="20"/></clipPath>
-<linearGradient id="window-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky-low)"/></linearGradient>
-</defs>
 <g filter="url(#blur-l)" opacity=".35">${box(18, 24, 200, 284, 26, 'var(--shadow)')}</g>
 ${clay('m', box(10, 10, 204, 280, 32, 'var(--trim)'))}
 <g clip-path="url(#window-pane)">
@@ -100,6 +99,13 @@ ${clay('s', box(-8, 288, 240, 20, 10, 'var(--trim)'))}`);
 
 export const book = (x, base, w, h, color, tilt = 0) =>
   `<g transform="rotate(${tilt} ${x + w} ${base})">${clay('s', box(x, base - h, w, h, 5, color))}${box(x + 4, base - h + 14, w - 8, 5, 2, 'var(--paper-raw)', 'opacity=".55"')}</g>`;
+
+// A row of books or boxes standing on base: [width, height, color, tilt].
+export const row = (x, base, list) => list.map(([w, h, color, tilt = 0]) => {
+  const one = book(x, base, w, h, `var(--${color})`, tilt);
+  x += w + 1;
+  return one;
+}).join('');
 
 export const leaf = (x, y, angle, s, color = 'var(--leaf)') => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s})">
 ${clay('m', path('M0 0C-44-26-46-96 0-138C46-96 44-26 0 0Z', color))}${path('M-1.5-6C-2-50-1-90 0-124C1-90 2-50 1.5-6Z', dark('leaf', 34), 'opacity=".55"')}</g>`;

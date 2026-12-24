@@ -1,4 +1,6 @@
-const filled = item => item.opens !== 'panel' || item.entries.length > 0;
+// What an item shows. An item with an empty list is left out.
+const CONTENT = { panel: 'entries', player: 'tracks', shelf: 'books' };
+const filled = item => !(item.opens in CONTENT) || item[CONTENT[item.opens]].length > 0;
 
 export const visibleRooms = rooms => rooms
   .map(room => ({ ...room, items: room.items.filter(filled) }))

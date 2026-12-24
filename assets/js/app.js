@@ -4,18 +4,20 @@ import { createScene } from './scene.js';
 import { createMemoji } from './memoji.js';
 import { createLaptop } from './laptop.js';
 import { createNotebook } from './notebook.js';
+import { createPlayer } from './player.js';
+import { createShelf } from './shelf.js';
 import { closePanel, isPanelOpen, openPanel } from './panel.js';
 import { clay, oval, path, svg } from './rooms/clay.js';
-import living from './rooms/living.js';
-import study from './rooms/study.js';
-import kitchen from './rooms/kitchen.js';
 
 const WHEEL_LOCK = 900;
 const SIDES = { ArrowLeft: -1, ArrowRight: 1 };
 const PAGES = { ArrowUp: -1, PageUp: -1, ArrowDown: 1, PageDown: 1 };
 
-const art = { living, study, kitchen };
-const rooms = visibleRooms(ROOMS).filter(room => room.id in art);
+const rooms = visibleRooms(ROOMS);
+const art = {};
+async function load(id) {
+  art[id] ??= (await import(`./rooms/${id}.js`)).default;
+}
 const house = document.getElementById('house');
 const menu = document.getElementById('menu');
 const live = document.getElementById('live');
@@ -34,9 +36,11 @@ const scene = createScene(house, {
   onItem(item, el) {
     if (item.opens === 'laptop') go('#projects');
     if (item.opens === 'panel') openPanel(item);
-    if (item.opens === 'notebook') {
+    if (item.opens === 'player') player.open(item.tracks);
+    if (item.opens === 'notebook' || item.opens === 'shelf') {
       opener = el;
-      notebook.open(el);
+      if (item.opens === 'shelf') shelf.open(item.books);
+      else notebook.open(el);
       cover();
     }
   },
@@ -53,37 +57,39 @@ const scene = createScene(house, {
 });
 
 const laptop = createLaptop(PROJECTS, { onClose: () => go('#study') });
-const notebook = createNotebook({ onClose: closeNotebook });
+const notebook = createNotebook({ onClose: closeBook });
+const shelf = createShelf({ onClose: closeBook });
+const player = createPlayer();
 
 // Nothing behind an open view takes focus or clicks.
 function cover() {
-  house.inert = menu.inert = laptop.isOpen() || notebook.isOpen();
+  house.inert = menu.inert = laptop.isOpen() || notebook.isOpen() || shelf.isOpen();
 }
 
-function closeNotebook() {
-  if (!notebook.isOpen()) return;
+function closeBook() {
+  if (!notebook.isOpen() && !shelf.isOpen()) return;
   notebook.close();
+  shelf.close();
   cover();
   opener.focus({ preventScroll: true });
 }
 
-const links = [
-  ...rooms.map(room => ({ href: '#' + room.id, text: room.name })),
-  { href: '#projects', text: 'projects' },
-  { href: 'https://github.com/akiciemir', text: 'github' },
-].map(({ href, text }) => {
-  const link = document.createElement('a');
-  link.href = href;
-  link.textContent = text;
-  return link;
-});
+function link(href, text) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  return a;
+}
+const strip = document.createElement('div');
+strip.className = 'rooms';
+strip.append(...rooms.map(room => link('#' + room.id, room.name)));
 const light = document.createElement('button');
 light.type = 'button';
 // Shows what a press brings: the moon by day, the sun at night.
 light.innerHTML = svg(32, 32, `<g class="day">${clay('s', path('M19 3a13 13 0 1 0 10 18a11 11 0 0 1-10-18Z', 'var(--fabric)'))}</g>
 <g class="night">${clay('s', oval(16, 16, 11, 11, 'var(--glow)'))}</g>`);
 light.addEventListener('click', () => theme.toggle());
-menu.append(...links, light);
+menu.append(strip, link('#projects', 'projects'), link('https://github.com/akiciemir', 'github'), light);
 
 function nameLight() {
   light.setAttribute('aria-label', `switch to ${theme.get() === 'day' ? 'night' : 'day'}`);
@@ -91,9 +97,14 @@ function nameLight() {
 nameLight();
 document.addEventListener('themechange', nameLight);
 
-function update() {
+async function update() {
   const { room, open } = parseHash(location.hash, rooms);
-  closeNotebook();
+  if (!art[room]) {
+    const { hash } = location;
+    await load(room);
+    if (hash !== location.hash) return; // a newer change draws its own room
+  }
+  closeBook();
   closePanel();
   const left = open !== 'laptop' && laptop.isOpen();
   if (open === 'laptop') laptop.open();
@@ -105,20 +116,25 @@ function update() {
   }
   const dir = at ? direction(rooms, at, room) : 0;
   at = room;
-  for (const link of links) {
-    if (link.getAttribute('href') === '#' + room) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+  for (const a of strip.children) {
+    if (a.getAttribute('href') !== '#' + room) a.removeAttribute('aria-current');
+    else {
+      a.setAttribute('aria-current', 'page');
+      strip.scrollLeft = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+    }
   }
   scene.show(room, dir);
 }
 addEventListener('hashchange', update);
-update();
+await update();
+for (const { id } of rooms) load(id); // the other rooms wait for the first one
 
 // Answers whether there is something on that side.
 function step(dir) {
   if (isPanelOpen()) return false;
   if (laptop.isOpen()) laptop.step(dir);
-  if (notebook.isOpen()) notebook.turn(dir);
+  notebook.turn(dir);
+  shelf.turn(dir);
   if (house.inert) return true;
   const room = neighbour(rooms, at, dir);
   if (room) go('#' + room.id);
@@ -131,7 +147,7 @@ addEventListener('keydown', e => {
   if (modified(e) || e.target.closest?.('input,select,textarea,[contenteditable]')) return;
   if (e.key === 'Escape') {
     if (laptop.isOpen()) go('#study');
-    closeNotebook();
+    closeBook();
   }
   const dir = SIDES[e.key] ?? (house.inert && PAGES[e.key]);
   if (dir) step(dir);
@@ -139,14 +155,14 @@ addEventListener('keydown', e => {
 
 let lockedUntil = 0;
 addEventListener('wheel', e => {
-  if (modified(e) || Date.now() < lockedUntil) return;
+  if (modified(e) || Date.now() < lockedUntil || strip.contains(e.target)) return;
   const dir = wheelDir(e.deltaX, e.deltaY);
   if (dir && step(dir)) lockedUntil = Date.now() + WHEEL_LOCK;
 }, { passive: true });
 
 let finger = null;
 addEventListener('touchstart', e => {
-  finger = e.touches.length === 1 && visualViewport.scale < 1.01 ? e.touches[0] : null;
+  finger = e.touches.length === 1 && visualViewport.scale < 1.01 && !strip.contains(e.target) ? e.touches[0] : null;
 }, { passive: true });
 addEventListener('touchend', e => {
   if (!finger) return;

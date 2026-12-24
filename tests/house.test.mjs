@@ -5,27 +5,37 @@ import { visibleRooms, neighbour, parseHash, counter, sceneScale, direction, swi
 import { poseFor } from '../assets/js/memoji.js';
 
 const rooms = visibleRooms(ROOMS);
-const full = structuredClone(ROOMS);
-full.find(r => r.id === 'kitchen').items[0].entries = [{ text: 'x' }];
+const byId = (list, id) => list.find(r => r.id === id);
+const bare = structuredClone(ROOMS);
+for (const id of ['attic', 'library', 'kitchen', 'workshop', 'balcony']) {
+  for (const item of byId(bare, id).items) Object.assign(item, { opens: 'panel', entries: [] });
+}
+const few = visibleRooms(bare);
 
 test('empty items and rooms disappear', () => {
-  assert.deepEqual(rooms.map(r => r.id), ['study', 'living']);
-  assert.deepEqual(rooms[1].items.map(i => i.id), ['notebook', 'phone']);
-  assert.equal(ROOMS.length, 3);
+  assert.deepEqual(few.map(r => r.id), ['study', 'living']);
+  assert.deepEqual(few[1].items.map(i => i.id), ['notebook', 'phone']);
+  assert.equal(ROOMS.length, 7);
 });
 test('a room appears once one item has content', () => {
-  assert.deepEqual(visibleRooms(full)[2].items.map(i => i.id), ['fridge']);
+  const one = structuredClone(bare);
+  byId(one, 'kitchen').items[0].entries = [{ text: 'x' }];
+  assert.deepEqual(visibleRooms(one)[2].items.map(i => i.id), ['fridge']);
+});
+test('a shelf without books and a player without songs stay hidden', () => {
+  const items = [{ id: 'a', opens: 'shelf', books: [] }, { id: 'b', opens: 'player', tracks: [] }, { id: 'c', opens: 'player', tracks: [{}] }];
+  assert.deepEqual(visibleRooms([{ id: 'x', items }])[0].items.map(i => i.id), ['c']);
 });
 test('neighbours stop at the ends', () => {
-  assert.equal(neighbour(rooms, 'living', -1).id, 'study');
-  assert.equal(neighbour(rooms, 'living', 1), null);
-  assert.equal(neighbour(rooms, 'study', -1), null);
+  assert.equal(neighbour(few, 'living', -1).id, 'study');
+  assert.equal(neighbour(few, 'living', 1), null);
+  assert.equal(neighbour(few, 'study', -1), null);
 });
 test('hash picks the room, unknown or hidden rooms open the living room', () => {
   assert.deepEqual(parseHash('#study', rooms), { room: 'study', open: null });
   assert.deepEqual(parseHash('#projects', rooms), { room: 'study', open: 'laptop' });
   for (const h of ['', '#', '#nope', '#kitchen', '#%E0%A4%A'])
-    assert.deepEqual(parseHash(h, rooms), { room: 'living', open: null });
+    assert.deepEqual(parseHash(h, few), { room: 'living', open: null });
 });
 test('counter pads to two digits', () => {
   assert.equal(PROJECTS.length, 12);
@@ -40,7 +50,7 @@ test('scene keeps the safe area on every screen', () => {
   assert.deepEqual(sceneScale(375, 812), { portrait: true, scale: 375 / 430 });
 });
 test('memoji sleeps only in the living room at night', () => {
-  const [study, living] = rooms;
+  const [study, living] = few;
   assert.equal(poseFor(living, 'day', false), 'wave');
   assert.equal(poseFor(living, 'night', false), 'yawn');
   assert.equal(poseFor(living, 'night', true), 'sleep');
@@ -48,7 +58,7 @@ test('memoji sleeps only in the living room at night', () => {
   assert.equal(poseFor(study, 'night', true), 'laptop');
 });
 test('direction follows the order of the rooms', () => {
-  const all = visibleRooms(full);
+  const all = rooms;
   assert.equal(direction(all, 'living', 'study'), -1);
   assert.equal(direction(all, 'study', 'kitchen'), 1);
   assert.equal(direction(all, 'study', 'study'), 0);

@@ -1,14 +1,8 @@
-import { svg, clay, box, oval, path, contact, dark, pale, door, windowArt, book, leaf } from './clay.js';
+import { svg, clay, box, oval, path, contact, dark, pale, door, windowArt, row, leaf } from './clay.js';
 
 // A painted arch behind the desk, so the eye lands on the laptop.
 const archPaint = svg(360, 540, `<defs><linearGradient id="study-arch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pale('arch', 16)}"/><stop offset="1" stop-color="${dark('arch', 14)}"/></linearGradient></defs>
 ${path('M0 540V180a180 180 0 0 1 360 0V540Z', 'url(#study-arch)')}`);
-
-const row = (x, base, list) => list.map(([w, h, color, tilt = 0]) => {
-  const one = book(x, base, w, h, `var(--${color})`, tilt);
-  x += w + 1;
-  return one;
-}).join('');
 
 const robot = `${contact(152, 226, 34, 6)}
 ${clay('s', box(134, 206, 13, 20, 5, dark('metal', 20)), box(157, 206, 13, 20, 5, dark('metal', 20)))}
@@ -158,8 +152,9 @@ export default { pieces: [
   { id: 'print', layer: 0, svg: print, land: [90, 316, 102, 133], port: [212, 104, 84, 110] },
   { id: 'window', layer: 0, svg: windowArt, land: [430, 134, 210, 309], port: [26, 108, 140, 206] },
   { id: 'board', layer: 0, svg: board, land: [1070, 178, 140, 150], port: [318, 112, 92, 99] },
+  { id: 'door-left', layer: 0, svg: door(126), land: [205, 286, 160, 440], port: [12, 296, 88, 242] },
   { id: 'door-right', layer: 0, svg: door(34, 'lit-left'), land: [1240, 286, 160, 440], port: [330, 296, 88, 242] },
-  { id: 'bookcase', layer: 1, svg: bookcase, land: [204, 254, 205, 480], port: [8, 338, 92, 215] },
+  { id: 'bookcase', layer: 1, svg: bookcase, land: [204, 254, 205, 480], port: [8, 338, 92, 215], yields: { land: 'door-left', port: 'door-left' } },
   { id: 'rug', layer: 1, svg: rug, land: [360, 760, 900, 130], port: [-20, 740, 470, 68] },
   { id: 'sun-patch', layer: 1, svg: sun, land: [330, 762, 420, 130], port: [-10, 774, 250, 77] },
   { id: 'basket', layer: 1, svg: basket, land: [70, 640, 120, 129], port: null },

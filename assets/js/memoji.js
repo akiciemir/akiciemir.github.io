@@ -54,6 +54,26 @@ export function createMemoji(button) {
   });
   wake();
 
+  // Leans towards a pointer that comes near.
+  const REACH = 150;
+  const pointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let near = null;
+  let frame = 0;
+  function lean() {
+    frame = 0;
+    const r = button.getBoundingClientRect();
+    const dx = near.clientX - (r.x + r.width / 2);
+    const dy = near.clientY - (r.y + r.height / 2);
+    const close = Math.abs(dx) < r.width / 2 + REACH && Math.abs(dy) < r.height / 2 + REACH;
+    const pull = close ? dx / (r.width / 2 + REACH) : 0;
+    img.style.translate = pull ? `${pull * 14}px` : '';
+    img.style.rotate = pull ? `${pull * 5}deg` : '';
+  }
+  addEventListener('pointermove', e => {
+    near = e;
+    if (pointer.matches && !button.closest('[inert]')) frame ||= requestAnimationFrame(lean);
+  });
+
   return {
     enter(next) {
       room = next;

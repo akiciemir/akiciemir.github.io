@@ -21,23 +21,31 @@ export function createLaptop(projects, { onClose }) {
   const desc = find('.desc');
   const info = [...desc.children];
 
-  let shots = [];
+  const shots = [];
   let index = 0;
   let opened = false;
   let busy = false;
   let visit = 0; // changes on every open and close, so older animations know to stop
 
-  function load() {
-    plate.src = PLATE;
-    shots = projects.map(project => {
-      const img = document.createElement('img');
-      img.alt = project.name + ' screenshot';
-      img.decoding = 'async';
-      img.onerror = () => { img.style.visibility = 'hidden'; };
-      img.src = project.shot;
-      return img;
-    });
-    screen.prepend(...shots);
+  // A drawn screen is costly to lay out, so each one loads when it is next in line.
+  function shot(i) {
+    if (shots[i]) return shots[i];
+    const img = document.createElement('img');
+    img.alt = projects[i].name + ' screenshot';
+    img.decoding = 'async';
+    img.hidden = true;
+    img.onerror = () => { img.style.visibility = 'hidden'; };
+    img.src = projects[i].shot;
+    screen.prepend(img);
+    shots[i] = img;
+    return img;
+  }
+
+  // Laid out while the visitor reads, still transparent.
+  function prepare(i) {
+    const img = shot(i % projects.length);
+    img.setAttribute('aria-hidden', true);
+    img.hidden = false;
   }
 
   function write(project) {
@@ -59,7 +67,11 @@ export function createLaptop(projects, { onClose }) {
     }));
     write(project);
     info[2].textContent = counter(i, projects.length);
-    shots.forEach((img, k) => img.setAttribute('aria-hidden', k !== i));
+    shot(i);
+    shots.forEach((img, k) => {
+      img.hidden = Math.abs(k - i) > 1;
+      img.setAttribute('aria-hidden', k !== i);
+    });
   }
 
   // Room for the longest text, so the laptop keeps its size from project to project.
@@ -142,21 +154,23 @@ export function createLaptop(projects, { onClose }) {
     if (opened) return;
     opened = busy = true;
     const mine = ++visit;
-    if (!shots.length) load();
-    [ticket, ...info, ...shots].forEach(stop);
+    if (!plate.src) plate.src = PLATE;
+    [ticket, ...info, ...shots.filter(Boolean)].forEach(stop);
     root.hidden = root.inert = false;
     fill(0);
     place();
     play(root, [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 450 });
     root.focus({ preventScroll: true });
 
-    const ready = Promise.allSettled([plate.decode(), shots[0].decode(), sleep(300)]);
+    const ready = Promise.allSettled([plate.decode(), shot(0).decode(), sleep(300)]);
     await Promise.race([ready, new Promise(done => setTimeout(done, PLATE_WAIT))]);
     if (mine !== visit) return;
     light(.55, 1.06, 700);
     caseIn(true);
     await sleep(700);
-    if (mine === visit) busy = false;
+    if (mine !== visit) return;
+    busy = false;
+    prepare(1);
   }
 
   async function close() {
@@ -183,10 +197,14 @@ export function createLaptop(projects, { onClose }) {
     await sleep(380);
     if (mine !== visit) return;
     fill((index + dir) % projects.length);
+    await shots[index].decode().catch(() => {});
+    if (mine !== visit) return;
     light(.35, 1.04, 500);
     caseIn(false);
     await sleep(520);
-    if (mine === visit) busy = false;
+    if (mine !== visit) return;
+    busy = false;
+    prepare(index + 1);
   }
 
   find('.go-back').addEventListener('click', onClose);
