@@ -156,7 +156,9 @@ else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();e.stopI
 /* input */
 const nxt=()=>mode=='hero'?toCase():mode=='about'?turn(page+1):swapTo((idx+1)%C.length),prv=()=>{if(mode=='case')idx?swapTo(idx-1):toHero();else if(mode=='about')turn(page-1)};
 addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaY)<18||Date.now()<lk||busy)return;lk=Date.now()+900;e.deltaY>0?nxt():prv()},{passive:false});
-let t0;addEventListener('touchstart',e=>t0=e.target.closest('.hit')?null:e.touches[0],{passive:true});
+/* iOS pinch; a second finger is never a swipe */
+addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+let t0;addEventListener('touchstart',e=>t0=e.touches.length>1||e.target.closest('.hit')?null:e.touches[0],{passive:true});
 addEventListener('touchend',e=>{if(!t0||busy)return;const t=e.changedTouches[0],dx=t.clientX-t0.clientX,dy=t.clientY-t0.clientY;
 if(Math.abs(dy)>=40&&Math.abs(dy)>=Math.abs(dx))dy<0?nxt():prv();else if(Math.abs(dx)>=40&&mode!='hero')dx<0?nxt():prv()});
 addEventListener('keydown',e=>{const k=e.key,d=k=='ArrowDown'||k=='PageDown'||k==' ',u=k=='ArrowUp'||k=='PageUp',h=mode=='case'&&(k=='ArrowRight'||k=='ArrowLeft');
