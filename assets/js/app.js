@@ -2,17 +2,9 @@ document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded',()=>{
 const A={me:'assets/img/memoji/',badge:'assets/img/badge.webp'},
 C=[['ZEST',['LAUNCHER','WINDOWS','2026'],'// zest','— a minimal app launcher for Windows: Win+F, type, run.','assets/img/cases/zest.svg','zest'],
-['PIXEL',['COLOR PICKER','WINDOWS','2026'],'// pixel','— pick any color on screen, build palettes and harmonies.','assets/img/cases/pixel.svg','pixel'],
-['PASTE',['CLIPBOARD','WINDOWS','2026'],'// paste','— clipboard history you can search, tag and keep encrypted.','assets/img/cases/paste.svg','paste'],
-['DROP',['FILE SHELF','WINDOWS','2026'],'// drop','— park files on the edge of the screen, drag them out later.','assets/img/cases/drop.svg','drop'],
-['TILE',['WINDOW MANAGER','WINDOWS','2026'],'// tile','— tiling window manager: auto tiling or manual zones, all from the keyboard.','assets/img/cases/tile.svg','tile'],
-['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit'],
-['KEYFLOW',['SHORTCUTS','WINDOWS','2026'],'// keyflow','— global shortcuts for apps, files, folders and links, with conflict detection.','assets/img/cases/keyflow.svg','keyflow'],
-['SWEEP',['DISK CLEANUP','WINDOWS','2026'],'// sweep','— see what fills your disk, find large and duplicate files, clean up through the Recycle Bin.','assets/img/cases/sweep.svg','sweep'],
-['CMDR',['TERMINAL','POWERSHELL + CMD','2026'],'// cmdr','— define terminal shortcuts once and use them in PowerShell and CMD, with %1 and %* arguments.','assets/img/cases/cmdr.svg','cmdr'],
-['MUTE',['VOLUME MIXER','WINDOWS','2026'],'// mute','— per-app volume from the tray: levels, one-click mute, profiles with shortcuts and per-app rules.','assets/img/cases/mute.svg','mute'],
-['FONTLY',['FONT MANAGER','WINDOWS','2026'],'// fontly','— find fonts online, install them in one click and make them the default in your editors and terminal.','assets/img/cases/fontly.svg','fontly'],
-['GLANCE',['FILE PREVIEW','WINDOWS','2026'],'// glance','— press Space in File Explorer to preview images, text, code, PDFs, audio and video.','assets/img/cases/glance.svg','glance']];
+['SAZ',['MUSIC PLAYER','WINDOWS','2026'],'// saz','— a music player that keeps your library, likes and playlists as files you own.','assets/img/cases/saz.svg','saz'],
+['BIRDNEST',['MESSENGER','WINDOWS','2026'],'// birdnest','— encrypted messages with no server and no phone number, on the same network or over Tor.','assets/img/cases/birdnest.svg','birdnest'],
+['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit']];
 const $=i=>document.getElementById(i),root=document.documentElement,body=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
 sleep=t=>new Promise(r=>setTimeout(r,RM?0:t)),W=()=>stage.clientWidth,H=()=>stage.clientHeight,mobile=()=>W()<=820,
 TOUCH=matchMedia('(max-width:820px),(pointer:coarse)'),zoomed=()=>!!window.visualViewport&&visualViewport.scale>1.01;
@@ -63,7 +55,7 @@ function fit(){art();root.style.setProperty('--n',(mobile()?W()/430:Math.min(W()
 const glide=s=>{frame.style.setProperty('--glide',s+'s');frame.classList.add('glide')};
 /* case content */
 function fillCase(i){const c=C[i];ticket.querySelector('h2').textContent=c[0];ticket.querySelector('.rows').innerHTML=c[1].map(r=>`<div>${r}</div>`).join('');
-desc.children[0].textContent=c[2];desc.children[1].textContent=c[3];desc.children[2].textContent=[i+1,C.length].map(n=>String(n).padStart(2,0)).join(' / ');const a=desc.children[3];a.href='https://github.com/akiciemir/'+c[5];a.textContent='github.com/akiciemir/'+c[5];prev.classList.toggle('dim',i==0)}
+desc.children[0].textContent=c[2];desc.children[1].textContent=c[3];desc.children[2].textContent=[i+1,C.length].map(n=>String(n).padStart(2,0)).join(' / ');const a=desc.children[3];a.href='https://github.com/akiciemir/'+c[5];a.textContent='akiciemir/'+c[5];prev.classList.toggle('dim',i==0)}
 function caseIn(i,first){an(ticket,[{opacity:0,transform:'translateY(-60px) rotate(-6deg)'},{opacity:1,transform:'translateY(6px) rotate(1.2deg)',offset:.7},{opacity:1,transform:'none'}],{duration:800,delay:first?150:0});
 [...desc.children].forEach((c,k)=>an(c,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:600,delay:(first?250:80)+k*70}))}
 function caseOut(){an(ticket,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-40px) rotate(4deg)'}],{duration:380,easing:'cubic-bezier(.5,0,.75,0)'});
