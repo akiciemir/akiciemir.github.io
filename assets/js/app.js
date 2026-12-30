@@ -2,9 +2,10 @@ document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded',()=>{
 const A={me:'assets/img/memoji/',badge:'assets/img/badge.webp'},
 C=[['ZEST',['LAUNCHER','WINDOWS','2026'],'// zest','— a minimal app launcher for Windows: Win+F, type, run.','assets/img/cases/zest.svg','zest'],
-['SAZ',['MUSIC PLAYER','WINDOWS','2026'],'// saz','— a music player that keeps your library, likes and playlists as files you own.','assets/img/cases/saz.svg','saz'],
 ['BIRDNEST',['MESSENGER','WINDOWS','2026'],'// birdnest','— encrypted messages with no server and no phone number, on the same network or over Tor.','assets/img/cases/birdnest.svg','birdnest'],
-['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit']];
+['TRKIT',['TEXT LIBRARY','6 LANGUAGES','2026'],'// trkit','— Turkish text hygiene: casing, normalization and slugs from one spec.','assets/img/cases/trkit.svg','trkit'],
+['USEIT',['AGENT TOOL','TYPESCRIPT','2026'],'// useit','— makes coding agents look up and use the right skill before they edit files.','assets/img/cases/useit.svg','useit'],
+['LIBRARY',['AGENT SKILLS','32 GROUPS','2026'],'// useit-library','— 10,000 agent skills sorted by topic, with their licenses and sources.','assets/img/cases/useit-library.svg','useit-library']];
 const $=i=>document.getElementById(i),root=document.documentElement,body=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
 sleep=t=>new Promise(r=>setTimeout(r,RM?0:t)),W=()=>stage.clientWidth,H=()=>stage.clientHeight,mobile=()=>W()<=820,
 TOUCH=matchMedia('(max-width:820px),(pointer:coarse)'),zoomed=()=>!!window.visualViewport&&visualViewport.scale>1.01;
